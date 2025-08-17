@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gelo"
+    android:orientation="vertical"
+    android:gravity="center_horizontal"
+    android:padding="24dp">
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Calculadora de IMC"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="@color/azul"
+        android:layout_marginBottom="24dp" />
+
+    <!-- Card para inputs -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="6dp"
+        android:layout_marginBottom="24dp"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:dividerPadding="8dp">
+
+            <!-- Peso -->
+            <EditText
+                android:id="@+id/etPeso"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Digite seu peso (kg)"
+                android:inputType="numberDecimal"
+                android:padding="12dp"
+                android:background="@android:drawable/edit_text"
+                android:textSize="16sp"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Altura -->
+            <EditText
+                android:id="@+id/etAltura"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Digite sua altura (cm)"
+                android:inputType="numberDecimal"
+                android:padding="12dp"
+                android:background="@android:drawable/edit_text"
+                android:textSize="16sp"/>
+
+
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Botão -->
+    <Button
+        android:id="@+id/btnCalcular"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Calcular IMC"
+        android:backgroundTint="#27AE60"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:padding="14dp"
+        android:layout_marginBottom="24dp"
+        android:fontFamily="sans-serif-medium"
+        android:stateListAnimator="@null"
+        android:translationZ="8dp"
+        android:elevation="6dp"/>
+
+    <!-- Card para Resultado -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cardResultado"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="6dp"
+        android:padding="40dp"
+        android:visibility="gone"
+        android:alpha="0">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvResultado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Seu IMC aparecerá aqui"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="#2C3E50"
+                android:alpha="0"/>
+
+            <TextView
+                android:id="@+id/tvClassificacao"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Classificação"
+                android:textSize="20sp"
+                android:textColor="#7F8C8D"
+                android:layout_marginTop="8dp"
+                android:alpha="0"/>
+
+            <TextView
+                android:id="@+id/tvPesoIdeal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Peso ideal: -- kg"
+                android:textSize="20sp"
+                android:textColor="#34495E"
+                android:layout_marginTop="8dp"
+                android:alpha="0"/>
+
+            <com.github.mikephil.charting.charts.PieChart
+                android:id="@+id/pieChartIMC"
+                android:layout_width="250dp"
+                android:layout_height="250dp"
+                android:layout_marginBottom="24dp"/>
+
+
+
+
+
+
+
+
+
+
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+
+</LinearLayout>
